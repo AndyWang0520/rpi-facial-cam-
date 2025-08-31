@@ -1,0 +1,15 @@
+[Unit]
+Description=Facial Recognition Camera (OpenCV)
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/rpi-facial-cam
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/pi/rpi-facial-cam/.venv/bin/python -m src.facial_cam
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
